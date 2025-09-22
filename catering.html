@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servicio de Catering - Gourmet Express</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1a5f33;
+            --primary-light: #4e855f;
+            --secondary-color: #b8d67a;
+            --accent-color: #f7f3e9;
+            --accent-gold: #d4af37;
+            --text-dark: #1a1a1a;
+            --text-gray: #4a5568;
+            --text-light: #ffffff;
+            --bg-light: #fafafa;
+            --shadow-light: rgba(0, 0, 0, 0.05);
+            --shadow-medium: rgba(0, 0, 0, 0.15);
+            --shadow-heavy: rgba(0, 0, 0, 0.3);
+            --gradient-primary: linear-gradient(135deg, #1a5f33 0%, #2d7a44 100%);
+            --gradient-accent: linear-gradient(135deg, #f7f3e9 0%, #ede7d3 100%);
+            --gradient-overlay: linear-gradient(135deg, rgba(26, 95, 51, 0.9) 0%, rgba(45, 122, 68, 0.8) 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            line-height: 1.6;
+            overflow-x: hidden;
+            color: var(--text-color);
+            background-image: url('rata.jpg'); /* Tu imagen de fondo */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* antes estaba en blanco 0.8 -> lo cambiamos a un sutil oscurecido */
+            background-color: rgba(0, 0, 0, 0.4); 
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header mejorado */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            z-index: 1000;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        header.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 4px 30px var(--shadow-light);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+        }
+
+        .logo h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            letter-spacing: -0.5px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--text-gray);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-menu a:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            background: var(--gradient-primary);
+            color: var(--text-light);
+            padding: 14px 32px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border-radius: 50px;
+            box-shadow: 0 8px 25px rgba(26, 95, 51, 0.3);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 35px rgba(26, 95, 51, 0.4);
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        /* Hero section espectacular */
+        .hero {
+            position: relative;
+            height: 100vh;
+            background: linear-gradient(135deg, rgba(26, 95, 51, 0.8) 0%, rgba(45, 122, 68, 0.7) 50%, rgba(56, 102, 65, 0.8) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="0.5" fill="rgba(255,255,255,0.05)"/><circle cx="75" cy="75" r="0.3" fill="rgba(255,255,255,0.03)"/><circle cx="50" cy="10" r="0.4" fill="rgba(255,255,255,0.04)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.6;
+        }
+
+        .hero-particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .particle:nth-child(1) { width: 4px; height: 4px; left: 10%; animation-delay: 0s; }
+        .particle:nth-child(2) { width: 6px; height: 6px; left: 20%; animation-delay: 1s; }
+        .particle:nth-child(3) { width: 3px; height: 3px; left: 30%; animation-delay: 2s; }
+        .particle:nth-child(4) { width: 5px; height: 5px; left: 70%; animation-delay: 3s; }
+        .particle:nth-child(5) { width: 4px; height: 4px; left: 80%; animation-delay: 4s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            animation: heroFadeIn 1.2s ease-out;
+        }
+
+        @keyframes heroFadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 600;
+            color: var(--text-light);
+            margin-bottom: 24px;
+            line-height: 1.2;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 40px;
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        /* Secciones mejoradas */
+        section {
+            padding: 120px 0;
+            position: relative;
+        }
+
+        section:nth-child(even) {
+            background: var(--accent-color);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            position: relative;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            color: var(--primary-color);
+            margin-bottom: 80px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Galería mejorada */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 80px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px var(--shadow-medium);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            background: white;
+            cursor: pointer;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 20px 60px var(--shadow-heavy);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-overlay);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover::after {
+            opacity: 1;
+        }
+
+        /* Overlay de descripción */
+        .image-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            color: white;
+            padding: 30px 20px 20px;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+            z-index: 3;
+        }
+
+        .gallery-item:hover .image-overlay {
+            transform: translateY(0);
+        }
+
+        .image-overlay h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+            color: var(--secondary-color);
+        }
+
+        .image-overlay p {
+            font-size: 0.9rem;
+            line-height: 1.4;
+            margin: 0;
+            opacity: 0.9;
+        }
+
+        /* Modal para imagen expandida */
+        .image-modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .image-modal.show {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            animation: zoomIn 0.3s ease;
+        }
+
+        .modal-content img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 12px;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s ease;
+            z-index: 10000;
+        }
+
+        .close-modal:hover {
+            color: var(--secondary-color);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        /* Cards de servicios premium */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            margin-top: 80px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 48px 32px;
+            border-radius: 24px;
+            text-align: center;
+            box-shadow: 0 8px 30px var(--shadow-light);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-primary);
+            transition: left 0.4s ease;
+        }
+
+        .service-card:hover::before {
+            left: 0;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px var(--shadow-medium);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 24px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+        }
+
+        .service-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 16px;
+        }
+
+        .service-card p {
+            color: var(--text-gray);
+            line-height: 1.6;
+        }
+
+        /* Menú elegante */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 80px;
+        }
+
+        .menu-category {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 8px 30px var(--shadow-light);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(26, 95, 51, 0.1);
+        }
+
+        .menu-category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px var(--shadow-medium);
+            border-color: var(--secondary-color);
+        }
+
+        .menu-category h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            margin-bottom: 16px;
+            text-align: center;
+            position: relative;
+        }
+
+        .menu-category h4::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 2px;
+            background: var(--accent-gold);
+        }
+
+        .menu-category p {
+            color: var(--text-gray);
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        /* Testimonios elegantes */
+        .testimonials {
+            background: var(--primary-color);
+            color: var(--text-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonials::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="80" cy="80" r="1.5" fill="rgba(255,255,255,0.08)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .testimonial-card {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-quote {
+            font-size: 1.4rem;
+            font-style: italic;
+            line-height: 1.7;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .testimonial-quote::before,
+        .testimonial-quote::after {
+            content: '"';
+            font-size: 4rem;
+            font-family: 'Playfair Display', serif;
+            color: var(--accent-gold);
+            position: absolute;
+        }
+
+        .testimonial-quote::before {
+            top: -20px;
+            left: -20px;
+        }
+
+        .testimonial-quote::after {
+            bottom: -50px;
+            right: -20px;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--secondary-color);
+            font-size: 1.1rem;
+        }
+
+        /* Formulario de contacto premium */
+        .contact-section {
+            background: var(--bg-light);
+        }
+
+        .contact-form {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            padding: 60px;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px var(--shadow-light);
+        }
+
+        .form-group {
+            margin-bottom: 30px;
+        }
+
+        .contact-form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid rgba(26, 95, 51, 0.1);
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: rgba(14, 138, 66, 0.3);
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 4px rgba(184, 214, 122, 0.1);
+            background: white;
+        }
+
+        .contact-form textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: var(--gradient-primary);
+            color: var(--text-light);
+            border: none;
+            padding: 18px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 8px 25px rgba(26, 95, 51, 0.3);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 35px rgba(26, 95, 51, 0.4);
+        }
+
+        /* Footer elegante */
+        footer {
+            background: var(--text-dark);
+            color: var(--text-light);
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        /* Responsive mejorado */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            
+            .hero {
+                height: 100vh;
+                padding: 0 20px;
+            }
+            
+            .hero-content h2 {
+                font-size: 2.5rem;
+            }
+            
+            section {
+                padding: 80px 0;
+            }
+            
+            .contact-form {
+                padding: 40px 30px;
+            }
+            
+            .services-grid,
+            .menu-grid,
+            .gallery {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+        }
+
+        /* Animaciones de scroll */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .fade-in-up.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .servicio-completo {
+            padding: 80px 20px;
+            background: rgba(255, 255, 255, 0.85);
+            text-align: center;
+        }
+        
+        .servicio-completo h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+        
+        .servicio-completo p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 10px auto;
+            line-height: 1.8;
+        }
+        
+    </style>
+</head>
+<body>
+    <header id="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>Gourmet Express</h1>
+                </div>
+                <nav>
+                    <ul class="nav-menu">
+                        <li><a href="#galeria">Galería</a></li>
+                        <li><a href="#servicios">Servicios</a></li>
+                        <li><a href="#menu">Menú</a></li>
+                        <li><a href="#testimonios">Testimonios</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </nav>
+                <a href="#contacto" class="cta-button">Pide tu presupuesto</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="hero">
+            <div class="hero-particles">
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+            </div>
+            <div class="hero-content">
+                <h2>Catering de Alta Calidad para Eventos Inolvidables</h2>
+                <p>Desde reuniones íntimas hasta grandes celebraciones, nuestro equipo de chefs profesionales crea experiencias culinarias únicas, adaptadas a tus gustos y necesidades.</p>
+            </div>
+        </div>
+
+        <section id="galeria">
+            <div class="container">
+                <h2 class="section-title fade-in-up">Nuestras Creaciones</h2>
+                <p class="section-subtitle fade-in-up">Cada plato es una obra maestra, diseñada para deleitar todos los sentidos</p>
+                <div class="gallery fade-in-up">
+                    <div class="gallery-item" onclick="openModal('https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=800&h=600&fit=crop')">
+                        <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=400&h=280&fit=crop" alt="Plato gourmet elegante">
+                        <div class="image-overlay">
+                            <h3>Especialidad de la Casa</h3>
+                            <p>Nuestros chefs crean platos únicos con técnicas culinarias avanzadas y presentación impecable.</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('https://images.unsplash.com/photo-1551024506-0bccd828d307?w=800&h=600&fit=crop')">
+                        <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=400&h=280&fit=crop" alt="Mesa de postres">
+                        <div class="image-overlay">
+                            <h3>Dulces Momentos</h3>
+                            <p>Una variedad irresistible de postres para cerrar con broche de oro tu celebración especial.</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800&h=600&fit=crop')">
+                        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=400&h=280&fit=crop" alt="Aperitivos gourmet">
+                        <div class="image-overlay">
+                            <h3>Primeras Impresiones</h3>
+                            <p>Bocados exquisitos que dan la bienvenida perfecta a tus invitados desde el primer momento.</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=800&h=600&fit=crop')">
+                        <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=400&h=280&fit=crop" alt="Ensaladas frescas">
+                        <div class="image-overlay">
+                            <h3>Frescura Natural</h3>
+                            <p>Ingredientes frescos y de temporada combinados en preparaciones ligeras y saludables.</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('https://images.unsplash.com/photo-1559339352-11d035aa65de?w=800&h=600&fit=crop')">
+                        <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=800&h=600&fit=crop" alt="Cócteles premium">
+                        <div class="image-overlay">
+                            <h3>Brindis Especial</h3>
+                            <p>Bebidas cuidadosamente seleccionadas para acompañar y realzar cada momento de tu evento.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="servicios">
+            <div class="container">
+                <h2 class="section-title fade-in-up">Nuestros Servicios</h2>
+                <div class="services-grid fade-in-up">
+                    <div class="service-card">
+                        <div class="service-icon">♦</div>
+                        <h3>Catering para Bodas</h3>
+                        <p>Menús elegantes y personalizados para hacer de tu día especial una celebración gastronómica inolvidable con el más alto nivel de sofisticación.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">●</div>
+                        <h3>Eventos Corporativos</h3>
+                        <p>Desde coffee breaks hasta almuerzos de negocios y galas, ofrecemos opciones que impresionan a tus clientes y fortalecen tu imagen empresarial.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">🎉</div>
+                        <h3>Cumpleaños y Fiestas</h3>
+                        <p>Menús divertidos y deliciosos, desde banquetes formales hasta opciones informales de tapas y food stations que se adaptan a cualquier celebración.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">👨‍🍳</div>
+                        <h3>Chef a Domicilio</h3>
+                        <p>Un chef profesional en tu cocina, creando una experiencia culinaria exclusiva y personalizada para ti y tus invitados más especiales.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="menu">
+            <div class="container">
+                <h2 class="section-title fade-in-up">Menú Degustación</h2>
+                <p class="section-subtitle fade-in-up">Una selección de nuestras creaciones más populares y exquisitas</p>
+                <div class="menu-grid fade-in-up">
+                    <div class="menu-category">
+                        <h4>Entradas</h4>
+                        <p>Bruschetta de tomate y albahaca, mini quiches de espinaca y queso, pinchos de mozzarella y cherry con reducción balsámica.</p>
+                    </div>
+                    <div class="menu-category">
+                        <h4>Platos Principales</h4>
+                        <p>Filet de salmón en salsa de maracuyá, lomo de res con reducción de vino tinto y puré rústico de papas violetas.</p>
+                    </div>
+                    <div class="menu-category">
+                        <h4>Guarniciones</h4>
+                        <p>Vegetales asados de temporada, ensalada de quinoa con aguacate y semillas, papas al romero con aceite de oliva extra virgen.</p>
+                    </div>
+                    <div class="menu-category">
+                        <h4>Postres</h4>
+                        <p>Mousse de chocolate belga, cheesecake de frutos rojos, panna cotta de vainilla con coulis de fresa y menta fresca.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="testimonios" class="testimonials">
+            <div class="container">
+                <h2 class="section-title fade-in-up" style="color: white;">Lo que dicen nuestros clientes</h2>
+                <div class="testimonial-card fade-in-up">
+                    <p class="testimonial-quote">El servicio de Gourmet Express fue impecable. La comida no solo era deliciosa, sino que también la presentación era un arte. Todos nuestros invitados quedaron absolutamente encantados con cada detalle.</p>
+                    <h4 class="testimonial-author">Laura González</h4>
+                </div>
+            </div>
+        </section>
+
+        <section id="contacto" class="contact-section">
+            <div class="container">
+                <h2 class="section-title fade-in-up">Contacta con Nosotros</h2>
+                <p class="section-subtitle fade-in-up">Cuéntanos sobre tu evento y te ayudaremos a crear una experiencia gastronómica perfecta</p>
+                <div class="contact-form fade-in-up">
+                    <div class="form-group">
+                        <label for="name">Nombre Completo</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Correo Electrónico</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="event">Tipo de Evento</label>
+                        <input type="text" id="event" name="event" placeholder="Boda, evento corporativo, cumpleaños...">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Cuéntanos sobre tu evento</label>
+                        <textarea id="message" name="message" placeholder="Número de invitados, fecha, preferencias dietéticas, presupuesto aproximado..." required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Solicitar Presupuesto</button>
+                </div>
+            </div>
+        </section>
+    </main>
+    <section id="servicio-completo" class="servicio-completo">
+        <div class="contenedor">
+            <h2>Servicio Completo</h2>
+            <p>
+                Nos ocupamos de cada detalle para que no tengas que preocuparte por nada.  
+                Incluimos el traslado de <strong>vajilla, utensilios y todo el equipamiento necesario</strong> 
+                para que tu evento sea un éxito sin complicaciones.
+            </p>
+            <p>
+                Nuestro compromiso es brindarte una experiencia cómoda, práctica y de calidad.
+            </p>
+        </div>
+    </section>
+    <!-- Modal para ver imágenes grandes -->
+    <div id="imageModal" class="image-modal" onclick="closeModal()">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <img id="modalImage" src="" alt="">
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Gourmet Express | Creando experiencias gastronómicas excepcionales</p>
+        </div>
+    </footer>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scroll animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all fade-in-up elements
+        document.querySelectorAll('.fade-in-up').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const headerHeight = document.getElementById('header').offsetHeight;
+                    const targetPosition = target.offsetTop - headerHeight - 20;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Form submission handler
+        document.querySelector('.submit-btn').addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const event = document.getElementById('event').value;
+            const message = document.getElementById('message').value;
+            
+            // Basic validation
+            if (!name || !email || !message) {
+                alert('Por favor, completa todos los campos obligatorios.');
+                return;
+            }
+            
+            // Simulate form submission
+            this.innerHTML = 'Enviando...';
+            this.disabled = true;
+            
+            setTimeout(() => {
+                alert('¡Gracias por tu consulta! Te contactaremos pronto para discutir los detalles de tu evento.');
+                
+                // Reset form
+                document.getElementById('name').value = '';
+                document.getElementById('email').value = '';
+                document.getElementById('event').value = '';
+                document.getElementById('message').value = '';
+                
+                this.innerHTML = 'Solicitar Presupuesto';
+                this.disabled = false;
+            }, 2000);
+        });
+
+        // Add some interactive hover effects
+        document.querySelectorAll('.service-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-15px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(-10px) scale(1)';
+            });
+        });
+
+        // Parallax effect for hero section
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            if (hero) {
+                hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        });
+
+        // Mobile menu toggle (for future mobile menu implementation)
+        const createMobileMenuToggle = () => {
+            const header = document.querySelector('.header-content');
+            const nav = document.querySelector('.nav-menu');
+            
+            if (window.innerWidth <= 768) {
+                // Add mobile menu functionality here if needed
+                nav.style.display = 'none';
+            } else {
+                nav.style.display = 'flex';
+            }
+        };
+
+        window.addEventListener('resize', createMobileMenuToggle);
+        createMobileMenuToggle();
+
+        // Funciones para el modal de imágenes
+        function openModal(imageSrc) {
+            const modal = document.getElementById('imageModal');
+            const modalImage = document.getElementById('modalImage');
+            
+            modalImage.src = imageSrc;
+            modal.classList.add('show');
+            
+            // Prevenir scroll del body cuando el modal está abierto
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            modal.classList.remove('show');
+            
+            // Restaurar scroll del body
+            document.body.style.overflow = 'auto';
+        }
+
+        // Cerrar modal con tecla Escape
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // Hacer funciones globales para que funcionen con onclick
+        window.openModal = openModal;
+        window.closeModal = closeModal;
+    </script>

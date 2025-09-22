@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portafolio de Pablo Avalos</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg-color: #171c26;
+    --text-color: #f0f0f0;
+    --primary-color: #45a29e;
+    --secondary-color: #f4511e;
+    --border-color: #384251;
+}
+/* ===== GENERAL ===== */
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    background: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    position: relative;
+}
+#particles-js {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: var(--bg-color);
+    z-index: -1;
+}
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 140px 20px 40px 20px;
+}
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    transition: background 0.5s ease, box-shadow 0.5s ease;
+    background: rgba(23,28,38,0.7);
+    backdrop-filter: blur(5px);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+header.scroll {
+    background: rgba(23,28,38,0.95);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+.header-left {
+    display: flex;
+    align-items: center;
+}
+.profile-pic {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--text-color);
+    margin-right: 20px;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.profile-pic:hover {
+    transform: scale(1.15) rotate(-2deg);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.7);
+}
+/* ===== ANIMACIÓN NOMBRE ===== */
+.name-title h1 {
+    font-size: 2.5em;
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    overflow: hidden;
+    border-right: 0.15em solid var(--primary-color);
+    width: 0;
+    animation: typing 2s steps(16, end) forwards, blink 0.75s step-end infinite;
+}
+@keyframes typing {
+    from { width: 0; }
+    to { width: 14ch; } /* Ajusta según la longitud del nombre */
+}
+@keyframes blink {
+    50% { border-color: transparent; }
+}
+.name-title h2 {
+    font-size: 1em;
+    font-weight: 400;
+    color: var(--primary-color);
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: color 0.4s ease;
+}
+.name-title h2:hover { color: var(--secondary-color); }
+.social-link {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 700;
+    margin-left: 20px;
+    transition: color 0.3s ease;
+}
+.social-link {
+    margin-left: 5px; /* más cerca del header-left */
+}
+
+.social-link:hover { color: var(--primary-color); }
+.social-link img { width: 50px; height: 50px; vertical-align: middle; margin-right: 5px;    margin-left: 5px; /* más cerca del header-left */
+}
+/* ===== INTRO ===== */
+.intro-section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 40px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 1s ease;
+}
+.intro-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+.intro-section p {
+    font-size: 1.5em;
+    font-weight: 300;
+    max-width: 60%;
+    border-left: 4px solid var(--secondary-color);
+    padding-left: 20px;
+}
+/* ===== PROYECTOS ===== */
+.projects-section h2 {
+    font-size: 3em;
+    font-weight: 700;
+    text-align: right;
+    border-bottom: 2px solid var(--text-color);
+    padding-bottom: 10px;
+    margin-bottom: 60px;
+    transition: transform 0.5s ease;
+}
+.project-item {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 100px;
+    align-items: center;
+    perspective: 1000px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.8s ease;
+}
+.project-item.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+.project-item:nth-child(even) { flex-direction: row-reverse; text-align: right; }
+.project-item:nth-child(even) .project-info { border-right: 4px solid var(--primary-color); border-left: none; padding-left: 0; padding-right: 20px; }
+.project-info {
+    flex: 1;
+    border-left: 4px solid var(--primary-color);
+    padding-left: 20px;
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+.project-info:hover {
+    transform: translateY(-10px) rotateX(3deg);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+}
+.project-info h3 {
+    font-size: 2em;
+    font-weight: 700;
+    margin-top: 0;
+    color: var(--primary-color);
+    transition: color 0.4s ease;
+}
+.project-info h3:hover { color: var(--secondary-color); }
+.project-info p { font-size: 1em; color: #b0b0b0; margin-bottom: 20px; }
+.project-info a {
+    display: inline-block;
+    text-decoration: none;
+    color: var(--secondary-color);
+    font-weight: 700;
+    border-bottom: 2px solid var(--secondary-color);
+    padding-bottom: 5px;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+.project-info a:hover { color: #d84315; transform: translateY(-3px); }
+.project-image-wrapper {
+    flex: 1;
+    max-width: 450px;
+    overflow: hidden;
+}
+.project-image {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+    transition: transform 0.6s ease, box-shadow 0.6s ease;
+}
+.project-image:hover {
+    transform: scale(1.08) translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+}
+/* ===== FOOTER ===== */
+footer { text-align: center; padding: 40px 0; color: #888; }
+/* ===== MODAL FOTO PERFIL ===== */
+.modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background: rgba(0,0,0,0.9);}
+.modal-contenido { display: block; margin: 5% auto; max-width: 80%; max-height: 80%; border-radius: 10px; box-shadow: 0 0 20px rgba(255,255,255,0.3);}
+.cerrar { position: absolute; top: 20px; right: 40px; color: #fff; font-size: 2.5rem; font-weight: bold; cursor: pointer; transition: 0.3s;}
+.cerrar:hover { color: var(--secondary-color); }
+/* ===== BOTÓN VOLVER ARRIBA ===== */
+#btnTop { display: none; position: fixed; bottom: 20px; right: 25px; z-index: 1000; font-size: 18px; background: var(--primary-color); color: #fff; border: none; padding: 12px 15px; border-radius: 50%; cursor: pointer; transition: all 0.3s ease;}
+#btnTop:hover { background: var(--secondary-color); transform: scale(1.2); }
+/* ===== SCROLL PROGRESS BAR ===== */
+#progressBar { position: fixed; top: 0; left: 0; width: 0%; height: 5px; background: var(--secondary-color); z-index: 1500; transition: width 0.25s ease; }
+/* ===== MEDIA QUERIES ===== */
+@media (max-width: 768px) {
+    .container { padding: 160px 15px 40px 15px; }
+    header { flex-direction: column; align-items: flex-start; }
+    .header-left { margin-bottom: 20px; }
+    .social-link { margin-left: 0; margin-top: 10px; }
+    .intro-section p { max-width: 100%; font-size: 1.2em; }
+    .projects-section h2 { text-align: left; font-size: 2.5em; }
+    .project-item, .project-item:nth-child(even) { flex-direction: column; text-align: left; gap: 20px; }
+    .project-item:nth-child(even) .project-info { border-left: 4px solid var(--primary-color); border-right: none; padding-right: 0; padding-left: 20px; }
+    .project-image-wrapper { max-width: 100%; }
+}
+</style>
+</head>
+<body>
+<div id="particles-js"></div>
+<div id="progressBar"></div>
+<button id="btnTop" title="Volver arriba">↑</button>
+
+<div class="container">
+    <header id="mainHeader">
+        <div class="header-left">
+            <img src="fto.jpeg" alt="Foto de perfil de Pablo Avalos" class="profile-pic" id="profilePic">
+            <div class="name-title">
+                <h1>Pablo Avalos</h1>
+                <h2> bartender y Desarrollador Web </h2>
+            </div>
+        </div>
+        <a href="https://www.instagram.com/pablitooo__18" target="_blank" class="social-link">
+            <img src="insta.png" alt="Instagram">
+            @pablitooo_18
+        </a>
+    </header>
+
+    <section class="intro-section">
+        <p>
+            Hola, soy un estudiante de informática apasionado por crear experiencias digitales únicas. Este portafolio es una muestra de mis proyectos recientes.
+        </p>
+    </section>
+
+    <section class="projects-section">
+        <h2>Proyectos</h2>
+        <div class="project-item">
+            <div class="project-info">
+                <h3>Servicio de Barra Móvil</h3>
+                <p>Un video demostrativo de mis habilidades en coctelería y el servicio de barra móvil para eventos. Conoce cómo transformamos cualquier lugar en un bar profesional.</p>
+                <a href="barra_movil.html" target="_blank">Ver proyectos →</a>
+            </div>
+            <div class="project-image-wrapper">
+                <img src="brrr.jpg" alt="Imagen de portada para el video de barra móvil" class="project-image">
+            </div>
+        </div>
+        <div class="project-item">
+            <div class="project-info">
+                <h3>Papas Plus+</h3>
+                <p>Una plataforma de pedidos en línea diseñada para un local de papas fritas. La interfaz permite a los usuarios personalizar sus pedidos de manera sencilla y rápida.</p>
+                <a href="papas.html" target="_blank">Ver Proyecto →</a>
+            </div>
+            <div class="project-image-wrapper">
+                <img src="papas.jpg" alt="Captura de pantalla de Papas Plus+" class="project-image">
+            </div>
+        </div>
+        <div class="project-item">
+            <div class="project-info">
+                <h3>Gourmet Express</h3>
+                <p>Catering de Alta Calidad para Eventos Inolvidables</p>
+                <a href="catering.html" target="_blank">Ver Proyecto →</a>
+            </div>
+            <div class="project-image-wrapper">
+                <img src="rata.jpg" alt="Captura de pantalla de BarrioMando Oficial" class="project-image">
+            </div>
+        </div>
+    </section>
+</div>
+
+<footer>
+    <p>&copy; 2025 Pablo Avalos | Todos los derechos reservados.</p>
+</footer>
+
+<!-- MODAL FOTO PERFIL -->
+<div id="modalFoto" class="modal">
+    <span class="cerrar">&times;</span>
+    <img class="modal-contenido" id="imgGrande">
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+<script>
+particlesJS("particles-js", {
+  "particles": { "number": { "value": 50 }, "color": { "value": "#45a29e" }, "shape": { "type": "circle" }, "opacity": { "value": 0.4 }, "size": { "value": 3 }, "line_linked": { "enable": true, "distance": 150, "color": "#45a29e", "opacity": 0.2, "width": 1 }, "move": { "enable": true, "speed": 1 } }
+});
+const modal = document.getElementById("modalFoto");
+const img = document.getElementById("profilePic");
+const modalImg = document.getElementById("imgGrande");
+const cerrar = document.getElementsByClassName("cerrar")[0];
+img.onclick = function(){ modal.style.display = "block"; modalImg.src = this.src; }
+cerrar.onclick = function() { modal.style.display = "none"; }
+window.onclick = function(e){ if(e.target == modal){ modal.style.display = "none"; } }
+const intro = document.querySelector('.intro-section');
+const projectItems = document.querySelectorAll('.project-item');
+const fadeInElements = [intro,...projectItems];
+window.addEventListener('scroll', () => {
+    const windowBottom = window.innerHeight;
+    fadeInElements.forEach(el => { const top = el.getBoundingClientRect().top; if(top < windowBottom - 50) el.classList.add('visible'); });
+    const header = document.getElementById('mainHeader');
+    const btnTop = document.getElementById('btnTop');
+    if(window.scrollY > 50){ header.classList.add('scroll'); } else { header.classList.remove('scroll'); }
+    if(window.scrollY > 300){ btnTop.style.display = 'block'; } else { btnTop.style.display = 'none'; }
+    const scrollTop = window.scrollY;
+    const docHeight = document.body.scrollHeight - window.innerHeight;
+    const scrollPercent = (scrollTop / docHeight) * 100;
+    document.getElementById('progressBar').style.width = scrollPercent + '%';
+});
+document.getElementById('btnTop').addEventListener('click', () => { window.scrollTo({ top:0, behavior:'smooth'}); });
+</script>
+</body>
+</html>
